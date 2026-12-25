@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRATA — Live Demo Showcase</title>
+  <meta name="description" content="Three single-file, 60fps kinetic websites built directly from Strata.md and a 4-line brand brief." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Instrument+Serif:ital@0;1&family=Oswald:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #050608;
+      color: #F4EFE6;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-syne { font-family: 'Syne', sans-serif; }
+    .font-oswald { font-family: 'Oswald', sans-serif; }
+    .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
+    .font-serif-it { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+
+    .hub-bg {
+      background:
+        radial-gradient(ellipse 65% 42% at 50% 0%, rgba(125, 211, 252, 0.08) 0%, rgba(212, 175, 106, 0.04) 45%, transparent 72%),
+        #050608;
+    }
+    .demo-card {
+      background-color: #0B0D12;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease;
+    }
+    .demo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-accent, rgba(255, 255, 255, 0.35));
+    }
+    .demo-arrow {
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .demo-card:hover .demo-arrow {
+      transform: translateX(4px);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="hub-bg min-h-screen flex flex-col justify-between selection:bg-[#F4EFE6] selection:text-[#050608]">
+  <!-- Minimal Header -->
+  <header class="h-16 px-5 md:px-10 border-b border-white/10 flex items-center justify-between">
+    <a href="https://github.com/Vardanvirha/strata" class="font-syne font-extrabold text-sm md:text-base tracking-[0.26em] text-[#F4EFE6] whitespace-nowrap">
+      STRATA
+    </a>
+    <a href="https://github.com/Vardanvirha/strata/blob/main/Strata.md" class="text-xs font-medium uppercase tracking-[0.18em] text-[#A0A8B6] hover:text-[#F4EFE6] transition-colors whitespace-nowrap">
+      Read Strata.md
+    </a>
+  </header>
+
+  <!-- Main Showcase -->
+  <main class="max-w-7xl w-full mx-auto px-5 md:px-10 py-16 md:py-24">
+    <div class="max-w-3xl mb-14 md:mb-18">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-[#8E98A8] mb-4">
+        Single-File · Zero-Build · 60fps Engine
+      </p>
+      <h1 class="font-syne font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.025em] text-[#F4EFE6]">
+        One Markdown file.
+        <span class="font-serif-it font-normal text-[#C8D0DC] block mt-1">Three distinct worlds.</span>
+      </h1>
+      <p class="mt-5 text-sm md:text-base leading-relaxed text-[#9AA3B2] max-w-xl">
+        Every demo below is a standalone <code class="px-1.5 py-0.5 rounded bg-white/10 text-[#E8ECF2] text-xs">index.html</code> generated from <code class="px-1.5 py-0.5 rounded bg-white/10 text-[#E8ECF2] text-xs">Strata.md</code> and its matching 4-line brief—no bundler, no external images, no cartoon SVGs.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+      <!-- SHIKHAR Card -->
+      <article class="demo-card p-6 md:p-8 flex flex-col justify-between gap-8" style="--card-accent: rgba(125, 211, 252, 0.55);">
+        <div>
+          <div class="h-40 rounded-xl border border-white/10 p-5 flex flex-col justify-between mb-7" style="background: radial-gradient(circle at 76% 30%, rgba(125,211,252,0.28) 0%, rgba(245,185,113,0.12) 45%, #070B12 80%);">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#A8C4DB]">
+              <span>01 / Retreat</span>
+              <span class="tabular-nums">#070B12</span>
+            </div>
+            <div class="font-syne font-extrabold text-2xl tracking-[0.16em] text-[#F4EFE6]">SHIKHAR</div>
+          </div>
+
+          <h2 class="text-lg font-semibold text-[#F4EFE6]">Silence carved at 12,000 feet.</h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#96A1B2]">
+            Himalayan architectural retreat under a midnight indigo sky with glacial cyan accents and hearth amber windows.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.14em] tabular-nums">
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#7DD3FC]">#7DD3FC</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#F5B971]">#F5B971</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#C6D2E0]">Syne</span>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+          <a href="./shikhar/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#7DD3FC] text-[#070B12] font-semibold text-xs tracking-wide whitespace-nowrap">
+            <span>Launch Demo</span>
+            <span class="demo-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="../prompts/shikhar.txt" class="text-xs uppercase tracking-[0.18em] text-[#96A1B2] hover:text-[#7DD3FC] transition-colors whitespace-nowrap">
+            Prompt
+          </a>
+        </div>
+      </article>
+
+      <!-- AETHER Card -->
+      <article class="demo-card p-6 md:p-8 flex flex-col justify-between gap-8" style="--card-accent: rgba(255, 90, 31, 0.6);">
+        <div>
+          <div class="h-40 rounded-xl border border-white/10 p-5 flex flex-col justify-between mb-7" style="background: radial-gradient(circle at 76% 32%, rgba(255,90,31,0.32) 0%, rgba(232,236,242,0.08) 42%, #050608 78%);">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#B8BEC9]">
+              <span>02 / Aerospace</span>
+              <span class="tabular-nums">#050608</span>
+            </div>
+            <div class="font-oswald font-bold text-3xl tracking-[0.18em] text-[#E8ECF2]">AETHER</div>
+          </div>
+
+          <h2 class="text-lg font-semibold text-[#E8ECF2]">Precision propulsion for the next orbit.</h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#96A1B2]">
+            Private aerospace lab framed by a solar eclipse corona, brutalist launch gantry, and telemetry orange accents.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.14em] tabular-nums">
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#FF5A1F]">#FF5A1F</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#E8ECF2]">#E8ECF2</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#C6D2E0]">Oswald</span>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+          <a href="./aether/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF5A1F] text-[#050608] font-semibold text-xs tracking-wide whitespace-nowrap">
+            <span>Launch Demo</span>
+            <span class="demo-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="../prompts/aether.txt" class="text-xs uppercase tracking-[0.18em] text-[#96A1B2] hover:text-[#FF5A1F] transition-colors whitespace-nowrap">
+            Prompt
+          </a>
+        </div>
+      </article>
+
+      <!-- KRONOS Card -->
+      <article class="demo-card p-6 md:p-8 flex flex-col justify-between gap-8" style="--card-accent: rgba(212, 175, 106, 0.6);">
+        <div>
+          <div class="h-40 rounded-xl border border-white/10 p-5 flex flex-col justify-between mb-7" style="background: radial-gradient(circle at 76% 32%, rgba(212,175,106,0.3) 0%, rgba(244,239,230,0.06) 44%, #060709 80%);">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#C8BEAC]">
+              <span>03 / Horlogerie</span>
+              <span class="tabular-nums">#060709</span>
+            </div>
+            <div class="font-cinzel font-bold text-2xl tracking-[0.2em] text-[#F4EFE6]">KRONOS</div>
+          </div>
+
+          <h2 class="text-lg font-semibold text-[#F4EFE6]">Time machined to outlive empires.</h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#96A1B2]">
+            Nocturnal haute-horlogerie atelier under a brass-gold eclipse halo with observatory dome and champagne gold finish.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.14em] tabular-nums">
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#D4AF6A]">#D4AF6A</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#F4EFE6]">#F4EFE6</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[#C6D2E0]">Cinzel</span>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+          <a href="./kronos/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D4AF6A] text-[#060709] font-semibold text-xs tracking-wide whitespace-nowrap">
+            <span>Launch Demo</span>
+            <span class="demo-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="../prompts/kronos.txt" class="text-xs uppercase tracking-[0.18em] text-[#96A1B2] hover:text-[#D4AF6A] transition-colors whitespace-nowrap">
+            Prompt
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-white/10 px-5 md:px-10 py-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-[#7D8796]">
+      <span>MIT License · © 2026 Vardan Virha</span>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/Vardanvirha/strata" class="hover:text-[#F4EFE6] transition-colors">GitHub</a>
+        <a href="../Strata.md" class="hover:text-[#F4EFE6] transition-colors">Strata.md</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

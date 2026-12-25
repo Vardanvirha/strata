@@ -1,0 +1,4 @@
+1. Brand & Offer: AETHER — "Precision propulsion for the next orbit."
+2. Visual World: Private aerospace lab at night under a void-black sky with a luminous solar eclipse corona, brutalist launch gantry, and nocturnal radar dome (#050608 background).
+3. Metrics & Chapters: 420 KM Target Orbit | 0.02s Guidance Latency | 100% Reusable Core. Chapters: Cryo Propulsion, Autonomous Avionics, Orbital Fairing, Rapid Launch Cadence.
+4. Palette: Telemetry orange #FF5A1F (primary accent) + titanium white #E8ECF2 (secondary contrast) on #050608.

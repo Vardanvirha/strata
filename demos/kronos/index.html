@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRONOS — Time machined to outlive empires.</title>
+  <meta name="description" content="KRONOS is a nocturnal haute-horlogerie atelier producing eighteen hand-finished mechanical calibres each year." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #060709;
+      --bg-deep: #040507;
+      --card-bg: #0C0D11;
+      --card-bg-alt: #0F1015;
+      --accent: #D4AF6A;
+      --ivory: #F4EFE6;
+      --muted: #98938A;
+      --line: rgba(255, 255, 255, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .font-display { font-family: 'Cinzel', Georgia, serif; }
+    .font-serif-it { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+
+    /* Navbar — ONLY element permitted to use backdrop-filter */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      z-index: 60;
+      background: rgba(8, 9, 12, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Signature Magnetic Sticky Arrow Button */
+    .mag-btn {
+      position: relative;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+      cursor: pointer;
+    }
+    .mag-btn:active { transform: scale(0.96); }
+    .mag-arrow { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (hover: hover) and (pointer: fine) {
+      .mag-btn:hover { filter: brightness(1.06); }
+      .mag-btn:hover .mag-arrow { transform: translateX(5px); }
+    }
+
+    /* Exact Zero-Overlap Flex Hero & Depth Sandwich */
+    .hero-stage {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      overflow: hidden;
+      padding-inline: 1.25rem;
+      background-color: var(--bg);
+    }
+    @media (min-width: 768px) {
+      .hero-stage { padding-inline: 2.5rem; }
+    }
+    .hero-abs { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-copy {
+      position: relative;
+      z-index: 50;
+      padding-top: 84px;
+      max-width: 520px;
+    }
+    @media (min-width: 768px) {
+      .hero-copy { padding-top: 94px; }
+    }
+    .wordmark-stage {
+      position: relative;
+      z-index: 30;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      padding-bottom: clamp(82px, 14svh, 148px);
+    }
+    .brand-wordmark {
+      width: fit-content;
+      max-width: 92vw;
+      text-align: center;
+      user-select: none;
+      white-space: nowrap;
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      line-height: 0.9;
+      color: #F4EFE6;
+      font-size: clamp(2.4rem, 10.5vw, 10.5rem);
+      letter-spacing: clamp(0.08em, 0.9vw, 0.14em);
+      padding-left: clamp(0.08em, 0.9vw, 0.14em);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .brand-char { display: inline-block; will-change: transform, opacity; }
+    .hero-fg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -36px;
+      z-index: 40;
+      width: 100%;
+      height: clamp(124px, 20svh, 200px);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Obsidian Sky + Brass-Gold Eclipse Halo */
+    .sky-backdrop {
+      background:
+        radial-gradient(ellipse 60% 50% at 72% 26%, rgba(212, 175, 106, 0.16) 0%, rgba(168, 130, 62, 0.06) 40%, rgba(6, 7, 9, 0) 74%),
+        radial-gradient(circle at 18% 18%, rgba(6, 7, 9, 0.85) 0%, rgba(6, 7, 9, 0) 56%),
+        linear-gradient(180deg, #040507 0%, #090A0D 48%, #0E0E12 100%);
+    }
+    .starfield {
+      background-image:
+        radial-gradient(1px 1px at 9% 16%, rgba(244, 239, 230, 0.65) 50%, transparent 100%),
+        radial-gradient(1px 1px at 22% 11%, rgba(212, 175, 106, 0.55) 50%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 39% 18%, rgba(244, 239, 230, 0.52) 50%, transparent 100%),
+        radial-gradient(1px 1px at 54% 9%, rgba(244, 239, 230, 0.55) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 67% 22%, rgba(212, 175, 106, 0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 82% 14%, rgba(244, 239, 230, 0.64) 50%, transparent 100%),
+        radial-gradient(1px 1px at 91% 27%, rgba(212, 175, 106, 0.48) 50%, transparent 100%),
+        radial-gradient(1px 1px at 29% 38%, rgba(244, 239, 230, 0.35) 50%, transparent 100%),
+        radial-gradient(1px 1px at 79% 41%, rgba(244, 239, 230, 0.36) 50%, transparent 100%);
+    }
+    .brass-halo {
+      position: absolute;
+      top: clamp(74px, 12svh, 126px);
+      right: clamp(22px, 12vw, 200px);
+      width: clamp(146px, 19vw, 260px);
+      height: clamp(146px, 19vw, 260px);
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle, rgba(212, 175, 106, 0.25) 0%, rgba(212, 175, 106, 0.08) 42%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brass-ring {
+      width: 52%;
+      height: 52%;
+      border-radius: 9999px;
+      background-color: #060709;
+      box-shadow:
+        0 0 0 1.5px rgba(212, 175, 106, 0.85),
+        0 0 22px 2px rgba(212, 175, 106, 0.38),
+        0 0 54px 8px rgba(212, 175, 106, 0.14);
+    }
+
+    /* Bulletproof Opaque Sticky Card Deck */
+    .stack-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      padding-bottom: 4rem;
+    }
+    @media (min-width: 768px) {
+      .stack-wrap { gap: 3rem; }
+    }
+    .stack-card {
+      position: sticky;
+      top: var(--stack-top, 80px);
+      min-height: 70svh;
+      background-color: var(--card-bg, #0C0D11);
+      border: 1px solid rgba(212, 175, 106, 0.14);
+      border-radius: 24px;
+      overflow: hidden;
+      transform-origin: center top;
+      will-change: transform;
+    }
+    .stack-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #060709);
+      opacity: var(--dim, 0);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .stack-card-alt { background-color: var(--card-bg-alt, #0F1015); }
+
+    /* Pure-CSS Horological Art Panels (ZERO inline SVG cartoons) */
+    .art-frame {
+      position: relative;
+      min-height: 280px;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 106, 0.14);
+      overflow: hidden;
+      background-color: #08090C;
+    }
+    @media (min-width: 768px) {
+      .art-frame { min-height: 100%; }
+    }
+    .art-calibre {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 106, 0.16) 0%, transparent 62%),
+        repeating-conic-gradient(from 0deg at 50% 50%, rgba(212, 175, 106, 0.14) 0deg 1deg, transparent 1deg 6deg),
+        #08090C;
+    }
+    .art-tourbillon {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 106, 0.22) 0%, rgba(212, 175, 106, 0.04) 44%, transparent 68%),
+        repeating-radial-gradient(circle at 50% 50%, transparent 0px, transparent 27px, rgba(244, 239, 230, 0.055) 28px, transparent 29px),
+        #090A0D;
+    }
+    .art-sapphire {
+      background:
+        linear-gradient(125deg, rgba(244, 239, 230, 0.08) 0%, transparent 40%, rgba(212, 175, 106, 0.14) 100%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 24px),
+        #07080B;
+    }
+    .art-vault {
+      background:
+        radial-gradient(ellipse 68% 54% at 50% 62%, rgba(212, 175, 106, 0.18) 0%, transparent 70%),
+        repeating-linear-gradient(90deg, rgba(212, 175, 106, 0.04) 0px, rgba(212, 175, 106, 0.04) 1px, transparent 1px, transparent 34px),
+        #08090C;
+    }
+
+    .side-vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: 0.28em;
+    }
+
+    @keyframes candlePulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.94; }
+    }
+    .win-pulse { animation: candlePulse 5.6s ease-in-out infinite; }
+    .win-pulse-delay { animation: candlePulse 7s ease-in-out 2s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .win-pulse, .win-pulse-delay { animation: none; opacity: 0.8; }
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-accent { color: var(--accent); }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF6A] selection:text-[#060709]">
+  <!-- Ambient 60fps Canvas Gold Motes (z-[45]: above foreground parapet z-40, below hero copy z-50) -->
+  <canvas id="fx-canvas" class="fixed inset-0 z-[45] pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- Fixed Thin Navbar (ONLY element with backdrop-filter: blur(12px)) -->
+  <header class="site-nav flex items-center justify-between px-5 md:px-10">
+    <a href="#hero" class="font-display font-bold text-sm md:text-base tracking-[0.26em] text-[#F4EFE6] whitespace-nowrap">
+      KRONOS
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-[0.18em] uppercase text-[#B5AFA4]">
+      <a href="#atelier" class="hover:text-[#D4AF6A] transition-colors">Atelier</a>
+      <a href="#chapters" class="hover:text-[#D4AF6A] transition-colors">Calibre</a>
+      <a href="#reserve" class="hover:text-[#D4AF6A] transition-colors">Allocation</a>
+    </nav>
+    <a href="#reserve" class="mag-btn inline-flex items-center gap-2 px-4 py-2 md:px-6 md:py-2.5 rounded-full bg-[var(--accent)] text-[#060709] font-semibold text-xs md:text-sm tracking-wide whitespace-nowrap">
+      <span class="mag-label inline-flex items-center gap-2">
+        <span>Inquire</span>
+        <svg class="mag-arrow w-3.5 h-3.5 md:w-4 md:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </span>
+    </a>
+  </header>
+
+  <main>
+    <!-- 1. HERO DEPTH-SANDWICH (Strict Zero-Overlap Flex Skeleton) -->
+    <section id="hero" class="hero-stage">
+      <!-- Layer 1: Obsidian Sky + Brass-Gold Eclipse Halo -->
+      <div data-layer="sky" class="hero-abs z-10 pointer-events-none sky-backdrop">
+        <div class="absolute inset-0 starfield"></div>
+        <div class="brass-halo">
+          <div class="brass-ring"></div>
+        </div>
+      </div>
+
+      <!-- Layer 2: Observatory Dome + Clock Tower Silhouette -->
+      <svg data-layer="mid" class="hero-abs z-20 pointer-events-none" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="stoneDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#19181D" />
+            <stop offset="100%" stop-color="#090A0D" />
+          </linearGradient>
+          <linearGradient id="brassWash" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D4AF6A" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#D4AF6A" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Flanking observatory wings (wide desktop balance) -->
+        <rect x="40" y="655" width="380" height="245" fill="#0B0C10" />
+        <rect x="40" y="655" width="380" height="2" fill="#D4AF6A" fill-opacity="0.18" />
+        <rect x="1020" y="645" width="380" height="255" fill="#0B0C10" />
+        <rect x="1020" y="645" width="380" height="2" fill="#D4AF6A" fill-opacity="0.18" />
+
+        <!-- Subtle brass horizon glow -->
+        <ellipse cx="720" cy="645" rx="220" ry="60" fill="url(#brassWash)" />
+
+        <!-- Centerpiece: Observatory Dome + Clock Tower (x=545..905 for mobile + desktop framing) -->
+        <g>
+          <!-- Observatory Rotunda -->
+          <rect x="546" y="592" width="176" height="170" fill="url(#stoneDark)" />
+          <path d="M538 592 A96 96 0 0 1 730 592 Z" fill="#141418" />
+          <path d="M538 592 A96 96 0 0 1 730 592" fill="none" stroke="#D4AF6A" stroke-opacity="0.34" stroke-width="1.5" />
+          <!-- Telescope slit -->
+          <path d="M622 500 L642 500 L648 592 L618 592 Z" fill="#08090C" />
+          <line x1="636" y1="538" x2="664" y2="492" stroke="#D4AF6A" stroke-opacity="0.38" stroke-width="2" />
+          <!-- Warm arched observatory windows -->
+          <rect x="574" y="624" width="22" height="44" rx="11" fill="#D4AF6A" fill-opacity="0.58" />
+          <rect x="614" y="624" width="22" height="44" rx="11" fill="#D4AF6A" fill-opacity="0.72" />
+          <rect x="654" y="624" width="22" height="44" rx="11" fill="#D4AF6A" fill-opacity="0.48" />
+
+          <!-- Classical Clock Tower -->
+          <rect x="742" y="410" width="136" height="352" fill="url(#stoneDark)" />
+          <!-- Stepped spire roof -->
+          <polygon points="732,412 810,336 888,412" fill="#111116" />
+          <polygon points="810,278 818,342 802,342" fill="#17171C" />
+          <circle cx="810" cy="276" r="3.5" fill="#D4AF6A" />
+          <line x1="732" y1="412" x2="888" y2="412" stroke="#D4AF6A" stroke-opacity="0.36" stroke-width="1.5" />
+          <!-- Luminous brass clock dial -->
+          <circle cx="810" cy="494" r="42" fill="#0B0C10" stroke="#D4AF6A" stroke-width="2.5" stroke-opacity="0.92" />
+          <circle cx="810" cy="494" r="35" fill="none" stroke="#F4EFE6" stroke-width="0.8" stroke-opacity="0.35" />
+          <!-- Clock hands (10:10 iconic horological pose) -->
+          <line x1="810" y1="494" x2="788" y2="478" stroke="#F4EFE6" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="810" y1="494" x2="834" y2="472" stroke="#D4AF6A" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="810" cy="494" r="3" fill="#D4AF6A" />
+          <!-- Tower vertical lancet lights -->
+          <rect x="782" y="574" width="12" height="58" rx="6" fill="#D4AF6A" fill-opacity="0.46" />
+          <rect x="826" y="574" width="12" height="58" rx="6" fill="#D4AF6A" fill-opacity="0.62" />
+        </g>
+
+        <rect x="0" y="724" width="1440" height="176" fill="#08090C" />
+      </svg>
+
+      <!-- Hero Copy (Row 1 — strictly separated from wordmark row) -->
+      <div class="hero-copy">
+        <p class="inline-flex items-center gap-2.5 text-[11px] md:text-xs font-semibold uppercase tracking-[0.22em] text-accent mb-4">
+          <span class="w-6 h-px bg-[var(--accent)]"></span>
+          Geneva Observatory · Est. 1924
+        </p>
+        <h1 class="text-[clamp(2rem,3.6vw,3.3rem)] leading-[1.06] tracking-[-0.015em] text-[#F4EFE6]">
+          <span class="font-display font-bold block">Time machined</span>
+          <span class="font-serif-it font-normal text-[1.18em] text-accent block">to outlive empires.</span>
+        </h1>
+        <p class="mt-4 text-sm md:text-base leading-relaxed text-[#ABA59B] max-w-[440px]">
+          Eighteen hand-beveled mechanical instruments completed each year inside a nocturnal observatory atelier above Lake Geneva.
+        </p>
+        <div class="mt-7">
+          <a href="#reserve" class="mag-btn inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-[var(--accent)] text-[#060709] font-semibold text-sm tracking-wide whitespace-nowrap">
+            <span class="mag-label inline-flex items-center gap-2.5">
+              <span>Request private viewing</span>
+              <svg class="mag-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Wordmark Stage (Row 2 — plunges behind fg balustrade on scroll) -->
+      <div class="wordmark-stage">
+        <div id="brand-wordmark" class="brand-wordmark" data-layer="wordmark">KRONOS</div>
+      </div>
+
+      <!-- Layer 4: Solid Foreground Observatory Parapet -->
+      <svg data-layer="fg" class="hero-fg" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 138 L160 124 L340 142 L540 116 L720 132 L900 114 L1110 140 L1280 122 L1440 136 L1440 240 L0 240 Z" fill="var(--bg)" />
+        <path d="M0 138 L160 124 L340 142 L540 116 L720 132 L900 114 L1110 140 L1280 122 L1440 136" fill="none" stroke="#D4AF6A" stroke-opacity="0.24" stroke-width="1.5" />
+      </svg>
+    </section>
+
+    <!-- 2. THRESHOLD SPLIT + METRICS BAR -->
+    <section id="atelier" class="relative z-10 px-5 md:px-10 pt-24 pb-20 md:pt-32 md:pb-28 bg-[var(--bg)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-end">
+          <div class="md:col-span-7" data-reveal>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-accent mb-5">01 · The Atelier</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl leading-[1.08] tracking-[-0.015em] text-[#F4EFE6]">
+              Finished after midnight, regulated against
+              <span class="font-serif-it font-normal text-accent text-[1.16em]">sidereal time.</span>
+            </h2>
+          </div>
+          <div class="md:col-span-5" data-reveal>
+            <p class="text-sm md:text-base leading-relaxed text-[#ABA59B]">
+              Every bridge is black-polished with boxwood and diamond paste on surfaces no collector will ever lift off the mainplate. Precision is measured not by marketing claim, but by generational permanence.
+            </p>
+            <div class="mt-7">
+              <a href="#chapters" class="mag-btn inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-[var(--accent)] text-[#060709] font-semibold text-sm tracking-wide whitespace-nowrap">
+                <span class="mag-label inline-flex items-center gap-2.5">
+                  <span>Study the calibre</span>
+                  <svg class="mag-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Tabular Metrics Strip -->
+        <div class="mt-16 md:mt-24 grid grid-cols-1 sm:grid-cols-3 border-y border-white/10 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+          <div class="py-8 sm:pr-8" data-reveal>
+            <div class="font-display font-bold text-4xl md:text-5xl tabular-nums text-[#F4EFE6]">
+              312<span class="text-accent text-xl md:text-2xl ml-1.5 font-semibold">PCS</span>
+            </div>
+            <p class="mt-2 text-xs uppercase tracking-[0.2em] text-[#98938A]">Hand-Finished Parts</p>
+          </div>
+          <div class="py-8 sm:px-8" data-reveal>
+            <div class="font-display font-bold text-4xl md:text-5xl tabular-nums text-[#F4EFE6]">
+              72<span class="text-accent text-xl md:text-2xl ml-1 font-semibold">H</span>
+            </div>
+            <p class="mt-2 text-xs uppercase tracking-[0.2em] text-[#98938A]">Power Reserve</p>
+          </div>
+          <div class="py-8 sm:pl-8" data-reveal>
+            <div class="font-display font-bold text-4xl md:text-5xl tabular-nums text-[#F4EFE6]">
+              18<span class="text-accent text-xl md:text-2xl ml-1.5 font-semibold">YR</span>
+            </div>
+            <p class="mt-2 text-xs uppercase tracking-[0.2em] text-[#98938A]">Pieces Yearly</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OPAQUE STICKY CARD DECK (4 Chapters — Zero SVG Cartoons inside Cards) -->
+    <section id="chapters" class="relative z-10 px-5 md:px-10 py-10 md:py-16 bg-[var(--bg)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-end justify-between gap-6 mb-10 md:mb-14" data-reveal>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-accent mb-3">02 · Mechanical Architecture</p>
+            <h2 class="font-display font-bold text-3xl md:text-4xl tracking-[-0.01em] text-[#F4EFE6]">
+              Four movements in <span class="font-serif-it font-normal text-accent text-[1.16em]">obsidian gold.</span>
+            </h2>
+          </div>
+          <p class="hidden md:block text-xs uppercase tracking-[0.2em] text-[#98938A] tabular-nums">NO. I — IV</p>
+        </div>
+
+        <div class="stack-wrap">
+          <!-- Chapter 01 -->
+          <article class="stack-card grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 p-6 md:p-12 items-stretch">
+            <div class="md:col-span-6 flex flex-col justify-between gap-8 relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-[#98938A] mb-8">
+                  <span class="text-accent tabular-nums">Chapter 01 / 04</span>
+                  <span class="tabular-nums">Cal. K-01</span>
+                </div>
+                <h3 class="font-display font-bold text-3xl md:text-5xl leading-[1.06] text-[#F4EFE6]">
+                  The Obsidian <span class="font-serif-it font-normal text-accent block">Calibre</span>
+                </h3>
+                <p class="mt-6 text-sm md:text-base leading-relaxed text-[#ABA59B] max-w-md">
+                  Ruthenium-darkened German silver bridges meet mirror-chamfered anglage across a 312-component twin-barrel architecture tuned to run seventy-two hours without amplitude drop.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10 text-xs">
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#868178] mb-1">Frequency</span>
+                  <span class="font-semibold text-[#F4EFE6] tabular-nums">21,600 vph / 3 Hz</span>
+                </div>
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#868178] mb-1">Jewels</span>
+                  <span class="font-semibold text-[#F4EFE6] tabular-nums">39 Ruby Bearings</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 art-frame art-calibre p-6 md:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#B8B1A5] tabular-nums">
+                <span>Chapter Ring</span>
+                <span class="text-accent">3 Hz</span>
+              </div>
+              <div class="relative my-6 h-44 md:h-52 flex items-center justify-center">
+                <div class="w-40 h-40 md:w-48 md:h-48 rounded-full border-2 border-[#D4AF6A]/65 bg-[#08090C] flex items-center justify-center">
+                  <div class="w-28 h-28 md:w-32 md:h-32 rounded-full border border-[#F4EFE6]/30 flex items-center justify-center">
+                    <div class="w-3.5 h-3.5 rounded-full bg-[#D4AF6A]"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#868178]">
+                <span>Bridge Alloy</span>
+                <span class="text-[#F4EFE6]">Maillechort</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 02 -->
+          <article class="stack-card stack-card-alt grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 p-6 md:p-12 items-stretch">
+            <div class="md:col-span-6 flex flex-col justify-between gap-8 relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-[#98938A] mb-8">
+                  <span class="text-accent tabular-nums">Chapter 02 / 04</span>
+                  <span class="tabular-nums">0.29g Cage</span>
+                </div>
+                <h3 class="font-display font-bold text-3xl md:text-5xl leading-[1.06] text-[#F4EFE6]">
+                  Flying <span class="font-serif-it font-normal text-accent block">Tourbillon</span>
+                </h3>
+                <p class="mt-6 text-sm md:text-base leading-relaxed text-[#ABA59B] max-w-md">
+                  Cantilevered from a single ceramic ball bearing with no upper bridge to obstruct the sweep. Sixty-second orbital rotation machined from Grade 5 titanium in forty-two hours of hand work.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10 text-xs">
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#868178] mb-1">Cage Mass</span>
+                  <span class="font-semibold text-[#F4EFE6] tabular-nums">0.29 Grams</span>
+                </div>
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#868178] mb-1">Regulation</span>
+                  <span class="font-semibold text-[#F4EFE6] tabular-nums">±0.8 s / Day</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 art-frame art-tourbillon p-6 md:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#B8B1A5] tabular-nums">
+                <span>60s Escapement</span>
+                <span class="text-accent">Free-Sprung</span>
+              </div>
+              <div class="relative my-6 h-44 md:h-52 flex items-center justify-center">
+                <div class="w-40 h-40 md:w-44 md:h-44 rounded-full border border-[#D4AF6A]/45 flex items-center justify-center">
+                  <div class="w-24 h-24 rounded-full border-2 border-dashed border-[#D4AF6A]/75 flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-full border border-[#F4EFE6]/60 bg-[#D4AF6A]/20"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#868178]">
+                <span>Balance Spring</span>
+                <span class="text-[#F4EFE6]">Breguet Overcoil</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 03 -->
+          <article class="stack-card grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 p-6 md:p-12 items-stretch">
+            <div class="md:col-span-6 flex flex-col justify-between gap-8 relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-[#98938A] mb-8">
+                  <span class="text-accent tabular-nums">Chapter 03 / 04</span>
+                  <span class="tabular-nums">9 Mohs Crystal</span>
+                </div>
+                <h3 class="font-display font-bold text-3xl md:text-5xl leading-[1.06] text-[#F4EFE6]">
+                  Sapphire <span class="font-serif-it font-normal text-accent block">Architecture</span>
+                </h3>
+                <p class="mt-6 text-sm md:text-base leading-relaxed text-[#ABA59B] max-w-md">
+                  Domed box-profile sapphire front and exhibition back milled from single synthetic boules—virtually invisible anti-reflective geometry framing raw depth without bezel clutter.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10 text-xs">
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#868178] mb-1">Case Profile</span>
+                  <span class="font-semibold text-[#F4EFE6] tabular-nums">40.5 × 9.6 mm</span>
+                </div>
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#868178] mb-1">Case Material</span>
+                  <span class="font-semibold text-[#F4EFE6]">18K Champagne Gold</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 art-frame art-sapphire p-6 md:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#B8B1A5] tabular-nums">
+                <span>Box-Domed Stack</span>
+                <span class="text-[#F4EFE6]">9.6 MM</span>
+              </div>
+              <div class="my-8 flex flex-col justify-center gap-3 h-40 md:h-48 px-4">
+                <div class="h-6 rounded-t-[48px] border-t border-x border-[#F4EFE6]/45 bg-[#F4EFE6]/[0.06]"></div>
+                <div class="h-10 border border-[#D4AF6A]/45 bg-[#D4AF6A]/[0.08] flex items-center justify-center text-[10px] uppercase tracking-[0.22em] text-[#F4EFE6]">
+                  Mainplate &amp; Dial
+                </div>
+                <div class="h-4 rounded-b-[28px] border-b border-x border-white/25 bg-white/[0.03]"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#868178]">
+                <span>Water Resistance</span>
+                <span class="tabular-nums text-[#F4EFE6]">5 ATM / 50M</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 04 -->
+          <article class="stack-card stack-card-alt grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 p-6 md:p-12 items-stretch">
+            <div class="md:col-span-6 flex flex-col justify-between gap-8 relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-[#98938A] mb-8">
+                  <span class="text-accent tabular-nums">Chapter 04 / 04</span>
+                  <span class="tabular-nums">Edition · 18 / Yr</span>
+                </div>
+                <h3 class="font-display font-bold text-3xl md:text-5xl leading-[1.06] text-[#F4EFE6]">
+                  Private Vault <span class="font-serif-it font-normal text-accent block">Allocation</span>
+                </h3>
+                <p class="mt-6 text-sm md:text-base leading-relaxed text-[#ABA59B] max-w-md">
+                  Each piece is delivered exclusively inside the Geneva vault after final chronometry sign-off by the watchmaker who assembled it—accompanied by lifetime archival servicing.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10 text-xs">
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#868178] mb-1">Lead Time</span>
+                  <span class="font-semibold text-[#F4EFE6] tabular-nums">14 Months</span>
+                </div>
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#868178] mb-1">Registry</span>
+                  <span class="font-semibold text-[#F4EFE6]">Individual Serial</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 art-frame art-vault p-6 md:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#B8B1A5] tabular-nums">
+                <span>Annual Ledger</span>
+                <span class="text-accent">03 Open</span>
+              </div>
+              <div class="my-8 grid grid-cols-3 gap-3 text-center">
+                <div class="border border-white/10 rounded-xl py-4 bg-white/[0.02]">
+                  <span class="block font-display text-lg text-[#98938A] tabular-nums">01–06</span>
+                  <span class="text-[10px] uppercase tracking-[0.18em] text-[#6E6A63]">Assigned</span>
+                </div>
+                <div class="border border-white/10 rounded-xl py-4 bg-white/[0.02]">
+                  <span class="block font-display text-lg text-[#98938A] tabular-nums">07–15</span>
+                  <span class="text-[10px] uppercase tracking-[0.18em] text-[#6E6A63]">In Bench</span>
+                </div>
+                <div class="border border-[#D4AF6A]/60 rounded-xl py-4 bg-[#D4AF6A]/10">
+                  <span class="block font-display text-lg text-accent tabular-nums">16–18</span>
+                  <span class="text-[10px] uppercase tracking-[0.18em] text-[#F4EFE6]">Open</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#868178]">
+                <span>Handover</span>
+                <span class="text-[#F4EFE6]">Geneva Only</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AFTERLIGHT FINALE -->
+    <section id="reserve" class="relative z-10 overflow-hidden bg-[var(--bg-deep)] border-t border-white/10 pt-24 md:pt-32">
+      <span class="hidden md:block side-vertical absolute right-8 top-24 text-[11px] uppercase text-[#7B766E] pointer-events-none">
+        KRONOS · GENÈVE
+      </span>
+
+      <div class="max-w-5xl mx-auto px-5 md:px-10 text-center relative z-10" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent mb-5">03 · Collector Registry</p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl leading-[1.06] tracking-[-0.015em] text-[#F4EFE6]">
+          Commission a <span class="font-serif-it font-normal text-accent text-[1.14em]">numbered calibre.</span>
+        </h2>
+        <p class="mt-5 text-sm md:text-base text-[#ABA59B] max-w-lg mx-auto leading-relaxed">
+          Three allocations remain open for the upcoming bench cycle. Register your correspondence for a confidential appointment at the Geneva observatory.
+        </p>
+
+        <form id="inquiry-form" class="mt-10 max-w-xl mx-auto flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-center">
+          <label for="collector-email" class="sr-only">Email address</label>
+          <input
+            id="collector-email"
+            type="email"
+            required
+            placeholder="collector@private.ch"
+            class="flex-1 px-5 py-3.5 rounded-full bg-[#0C0D11] border border-white/15 text-sm text-[#F4EFE6] placeholder-[#7B766E] focus:outline-none focus:border-[#D4AF6A]"
+          />
+          <button type="submit" class="mag-btn inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-[var(--accent)] text-[#060709] font-semibold text-sm tracking-wide whitespace-nowrap">
+            <span class="mag-label inline-flex items-center gap-2.5">
+              <span>Join registry</span>
+              <svg class="mag-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </button>
+        </form>
+        <p id="inquiry-status" class="mt-4 text-xs tracking-wide text-accent min-h-[1.25rem]" aria-live="polite"></p>
+      </div>
+
+      <!-- Full-Bleed Nocturnal Observatory Facade Silhouette -->
+      <div class="relative mt-10 md:mt-16 w-full">
+        <svg class="block w-full h-[210px] sm:h-[260px] md:h-[310px]" viewBox="0 0 1440 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="kronosGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D4AF6A" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#D4AF6A" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="216" width="1440" height="94" fill="#090A0D" />
+          <ellipse cx="720" cy="240" rx="250" ry="54" fill="url(#kronosGlow)" />
+          <!-- Observatory & Tower Night Facade (centered x=510..930) -->
+          <rect x="515" y="176" width="225" height="90" fill="#0D0E12" />
+          <path d="M532 176 A82 82 0 0 1 696 176 Z" fill="#131419" />
+          <rect x="772" y="102" width="112" height="164" fill="#0E0F14" />
+          <polygon points="762,102 828,54 894,102" fill="#14151B" />
+          <!-- Pulsing warm gallery windows -->
+          <rect class="win-pulse" x="548" y="198" width="20" height="44" rx="10" fill="#D4AF6A" />
+          <rect class="win-pulse-delay" x="594" y="198" width="20" height="44" rx="10" fill="#D4AF6A" />
+          <rect class="win-pulse" x="640" y="198" width="20" height="44" rx="10" fill="#D4AF6A" />
+          <rect class="win-pulse-delay" x="686" y="198" width="20" height="44" rx="10" fill="#D4AF6A" />
+          <!-- Illuminated clock face -->
+          <circle cx="828" cy="148" r="24" fill="#090A0D" stroke="#D4AF6A" stroke-width="2" />
+          <line x1="828" y1="148" x2="814" y2="138" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" />
+          <line x1="828" y1="148" x2="842" y2="134" stroke="#D4AF6A" stroke-width="1.6" stroke-linecap="round" />
+          <rect class="win-pulse" x="802" y="198" width="14" height="42" rx="7" fill="#D4AF6A" />
+          <rect class="win-pulse-delay" x="840" y="198" width="14" height="42" rx="7" fill="#D4AF6A" />
+          <rect x="0" y="264" width="1440" height="46" fill="#040507" />
+        </svg>
+      </div>
+
+      <footer class="border-t border-white/10 bg-[#040507] px-5 md:px-10 py-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-[#868178]">
+          <span class="font-display font-bold text-[#F4EFE6] tracking-[0.26em]">KRONOS</span>
+          <span class="tabular-nums">Genève · 18 Pieces Yearly · Built with Strata.md</span>
+          <a href="../" class="hover:text-[#D4AF6A] transition-colors">All Demos</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.registerPlugin(ScrollTrigger);
+      const prefersReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = innerWidth < 768;
+
+      // 1. Lightweight 60fps Canvas Embers (NO shadowBlur — zero mobile lag)
+      const cv = document.getElementById('fx-canvas');
+      let scrollBoost = 0;
+      if (cv && !prefersReduce) {
+        const ctx = cv.getContext('2d'); let w, h;
+        const resize = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; };
+        resize(); addEventListener('resize', resize, { passive: true });
+        const pts = Array.from({ length: isMobile ? 22 : 46 }, () => ({
+          x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.9 + 0.7,
+          vx: (Math.random() - 0.35) * 0.35, vy: -(Math.random() * 0.5 + 0.18),
+          a: Math.random() * 0.6 + 0.2, c: Math.random() > 0.35 ? '212,175,106' : '244,239,230'
+        }));
+        (function draw() {
+          ctx.clearRect(0, 0, w, h); scrollBoost *= 0.9;
+          for (const p of pts) {
+            p.x += p.vx; p.y += p.vy - scrollBoost * 0.08;
+            if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+            if (p.x > w + 8) p.x = -8; if (p.x < -8) p.x = w + 8;
+            ctx.fillStyle = `rgba(${p.c},${p.a})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        })();
+      }
+
+      const form = document.getElementById('inquiry-form');
+      const status = document.getElementById('inquiry-status');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('collector-email');
+        if (input && input.value.trim()) {
+          status.textContent = `Private registry entry logged for ${input.value.trim()} — the Geneva vault will reply discreetly.`;
+          input.value = '';
+        }
+      });
+
+      if (prefersReduce) return;
+
+      // 2. Smooth Lenis (desktop) + Native Touch Scroll (mobile for zero input lag)
+      let lenis = null;
+      if (!isMobile) {
+        lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
+        lenis.on('scroll', (e) => { ScrollTrigger.update(); scrollBoost = gsap.utils.clamp(-14, 14, e.velocity); });
+        gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const id = link.getAttribute('href');
+          if (!id || id === '#') return;
+          const target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          if (lenis) lenis.scrollTo(target, { offset: 0 });
+          else target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // 3. Auto-Fit Wordmark Rise (Load on .brand-char) + Deep Plunge (Scroll on parent)
+      const wm = document.querySelector('#brand-wordmark, [data-layer="wordmark"]');
+      const fitWordmark = () => {
+        if (!wm) return;
+        wm.style.fontSize = '';
+        const maxW = innerWidth * 0.9;
+        if (wm.scrollWidth > maxW) {
+          const cur = parseFloat(getComputedStyle(wm).fontSize);
+          wm.style.fontSize = `${cur * (maxW / wm.scrollWidth)}px`;
+        }
+      };
+      if (wm) {
+        const text = wm.textContent.trim(); wm.textContent = '';
+        [...text].forEach((ch) => {
+          const s = document.createElement('span');
+          s.className = 'brand-char'; s.textContent = ch === ' ' ? '\u00A0' : ch; wm.appendChild(s);
+        });
+        fitWordmark();
+        addEventListener('resize', fitWordmark, { passive: true });
+        document.fonts?.ready.then(() => { fitWordmark(); ScrollTrigger.refresh(); });
+        gsap.fromTo(wm.querySelectorAll('.brand-char'),
+          { yPercent: 65, opacity: 0 },
+          { yPercent: 0, opacity: 0.96, duration: 1.05, stagger: 0.055, ease: 'expo.out', delay: 0.12 }
+        );
+      }
+      const hero = document.querySelector('#hero');
+      if (hero) {
+        const mm = gsap.matchMedia();
+        mm.add({ isDesktop: '(min-width: 768px)', isMob: '(max-width: 767px)' }, (ctx) => {
+          const { isDesktop } = ctx.conditions;
+          gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } })
+            .to('[data-layer="sky"]', { yPercent: -8, ease: 'none' }, 0)
+            .to('[data-layer="mid"]', { yPercent: isDesktop ? -16 : -10, ease: 'none' }, 0)
+            .to('[data-layer="wordmark"]', { yPercent: isDesktop ? 125 : 95, scale: 1.06, opacity: 0.12, ease: 'none' }, 0)
+            .to('[data-layer="fg"]', { yPercent: isDesktop ? -22 : -18, ease: 'none' }, 0);
+        });
+      }
+
+      // 4. Bulletproof Opaque Sticky Deck (zero bleed-through, smooth late dim)
+      const cards = gsap.utils.toArray('.stack-card');
+      cards.forEach((card, i) => {
+        card.style.zIndex = i + 1;
+        card.style.setProperty('--stack-top', `${80 + i * 14}px`);
+        const next = cards[i + 1]; if (!next) return;
+        gsap.to(card, {
+          scale: 0.94, '--dim': 0.55, ease: 'none',
+          scrollTrigger: { trigger: next, start: 'top 72%', end: 'top 90px', scrub: true, invalidateOnRefresh: true }
+        });
+      });
+
+      // 5. Magnetic Sticky Arrow Buttons (gsap.quickTo + counter-moving label)
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.mag-btn').forEach((btn) => {
+          const lbl = btn.querySelector('.mag-label');
+          const bx = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' }), by = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+          const lx = lbl && gsap.quickTo(lbl, 'x', { duration: 0.35, ease: 'power3.out' }), ly = lbl && gsap.quickTo(lbl, 'y', { duration: 0.35, ease: 'power3.out' });
+          btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+            if (Math.hypot(dx, dy) < Math.max(r.width, r.height) * 0.8) { bx(dx * 0.32); by(dy * 0.32); lx?.(dx * -0.16); ly?.(dy * -0.16); }
+          });
+          btn.addEventListener('pointerleave', () => { bx(0); by(0); lx?.(0); ly?.(0); });
+        });
+      }
+
+      // 6. Crisp Scroll Reveals
+      gsap.utils.toArray('[data-reveal]').forEach((el) => {
+        gsap.fromTo(el, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      });
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    });
+  </script>
+</body>
+</html>

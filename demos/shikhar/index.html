@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIKHAR — Silence carved at 12,000 feet.</title>
+  <meta name="description" content="SHIKHAR is an eight-suite Himalayan architectural sanctuary cantilevered above the glacier line at 12,400 feet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #070B12;
+      --bg-deep: #04070C;
+      --card-bg: #0C1320;
+      --card-bg-alt: #0E1625;
+      --accent: #7DD3FC;
+      --warm: #F5B971;
+      --ink: #EEF4FA;
+      --muted: #8FA3BA;
+      --line: rgba(255, 255, 255, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .font-display { font-family: 'Syne', sans-serif; }
+    .font-serif-it { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+
+    /* Navbar — ONLY element permitted to use backdrop-filter */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      z-index: 60;
+      background: rgba(8, 9, 12, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Signature Magnetic Sticky Arrow Button */
+    .mag-btn {
+      position: relative;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+      cursor: pointer;
+    }
+    .mag-btn:active { transform: scale(0.96); }
+    .mag-arrow { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (hover: hover) and (pointer: fine) {
+      .mag-btn:hover { filter: brightness(1.06); }
+      .mag-btn:hover .mag-arrow { transform: translateX(5px); }
+    }
+
+    /* Exact Zero-Overlap Flex Hero & Depth Sandwich */
+    .hero-stage {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      overflow: hidden;
+      padding-inline: 1.25rem;
+      background-color: var(--bg);
+    }
+    @media (min-width: 768px) {
+      .hero-stage { padding-inline: 2.5rem; }
+    }
+    .hero-abs { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-copy {
+      position: relative;
+      z-index: 50;
+      padding-top: 84px;
+      max-width: 520px;
+    }
+    @media (min-width: 768px) {
+      .hero-copy { padding-top: 94px; }
+    }
+    .wordmark-stage {
+      position: relative;
+      z-index: 30;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      padding-bottom: clamp(82px, 14svh, 148px);
+    }
+    .brand-wordmark {
+      width: fit-content;
+      max-width: 92vw;
+      text-align: center;
+      user-select: none;
+      white-space: nowrap;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      line-height: 0.9;
+      color: #F4EFE6;
+      font-size: clamp(2.4rem, 10.5vw, 10.5rem);
+      letter-spacing: clamp(0.08em, 0.9vw, 0.14em);
+      padding-left: clamp(0.08em, 0.9vw, 0.14em);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .brand-char { display: inline-block; will-change: transform, opacity; }
+    .hero-fg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -36px;
+      z-index: 40;
+      width: 100%;
+      height: clamp(124px, 20svh, 200px);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Midnight Indigo Sky + Static Starfield + Silver-Blue Moon */
+    .sky-backdrop {
+      background:
+        radial-gradient(ellipse 68% 58% at 72% 24%, rgba(125, 211, 252, 0.16) 0%, rgba(44, 82, 130, 0.14) 36%, rgba(10, 17, 32, 0) 72%),
+        radial-gradient(circle at 18% 20%, rgba(7, 11, 18, 0.72) 0%, rgba(7, 11, 18, 0) 54%),
+        linear-gradient(180deg, #060A16 0%, #0A1326 42%, #101E38 74%, #0B1424 100%);
+    }
+    .starfield {
+      background-image:
+        radial-gradient(1px 1px at 8% 14%, rgba(232, 244, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 17% 28%, rgba(186, 230, 253, 0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 26% 11%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 38% 19%, rgba(224, 242, 254, 0.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 49% 8%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 58% 26%, rgba(186, 230, 253, 0.6) 50%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 66% 12%, rgba(255, 255, 255, 0.72) 50%, transparent 100%),
+        radial-gradient(1px 1px at 81% 16%, rgba(224, 242, 254, 0.65) 50%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 89% 31%, rgba(186, 230, 253, 0.58) 50%, transparent 100%),
+        radial-gradient(1px 1px at 94% 11%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 12% 41%, rgba(224, 242, 254, 0.42) 50%, transparent 100%),
+        radial-gradient(1px 1px at 44% 35%, rgba(255, 255, 255, 0.44) 50%, transparent 100%),
+        radial-gradient(1px 1px at 76% 39%, rgba(186, 230, 253, 0.45) 50%, transparent 100%),
+        radial-gradient(1px 1px at 31% 45%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+      opacity: 0.9;
+    }
+    .moon-halo {
+      position: absolute;
+      top: clamp(78px, 12svh, 130px);
+      right: clamp(22px, 13vw, 210px);
+      width: clamp(130px, 17vw, 230px);
+      height: clamp(130px, 17vw, 230px);
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(224, 242, 254, 0.32) 0%, rgba(125, 211, 252, 0.14) 36%, rgba(125, 211, 252, 0.03) 64%, transparent 74%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .moon-disc {
+      width: 44%;
+      height: 44%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 34% 32%, #F8FBFF 0%, #D9EEFC 42%, #8FB8D8 88%, #5D82A4 100%);
+      box-shadow: 0 0 42px rgba(125, 211, 252, 0.28);
+    }
+
+    /* Bulletproof Opaque Sticky Card Deck */
+    .stack-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      padding-bottom: 4rem;
+    }
+    @media (min-width: 768px) {
+      .stack-wrap { gap: 3rem; }
+    }
+    .stack-card {
+      position: sticky;
+      top: var(--stack-top, 80px);
+      min-height: 70svh;
+      background-color: var(--card-bg, #0C1320);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      overflow: hidden;
+      transform-origin: center top;
+      will-change: transform;
+    }
+    .stack-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--bg, #070B12);
+      opacity: var(--dim, 0);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .stack-card-alt { background-color: var(--card-bg-alt, #0E1625); }
+
+    /* Pure-CSS Architectural Art Panels inside Chapters (ZERO inline SVG cartoons) */
+    .art-frame {
+      position: relative;
+      min-height: 280px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      background-color: #080E18;
+    }
+    @media (min-width: 768px) {
+      .art-frame { min-height: 100%; }
+    }
+    .art-timber {
+      background:
+        linear-gradient(180deg, rgba(7, 11, 18, 0.2) 0%, rgba(7, 11, 18, 0.72) 100%),
+        radial-gradient(ellipse 70% 52% at 50% 62%, rgba(245, 185, 113, 0.26) 0%, rgba(245, 185, 113, 0.05) 48%, transparent 72%),
+        repeating-linear-gradient(90deg, rgba(125, 211, 252, 0.04) 0px, rgba(125, 211, 252, 0.04) 1px, transparent 1px, transparent 28px),
+        #09101B;
+    }
+    .art-thermal {
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 78%, rgba(125, 211, 252, 0.22) 0%, rgba(14, 116, 144, 0.08) 46%, transparent 72%),
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 18px),
+        #08111D;
+    }
+    .art-stars {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(125, 211, 252, 0.16) 0%, rgba(125, 211, 252, 0.03) 34%, transparent 62%),
+        repeating-radial-gradient(circle at 50% 42%, transparent 0px, transparent 39px, rgba(255, 255, 255, 0.055) 40px, transparent 41px),
+        #060B14;
+    }
+    .art-tea {
+      background:
+        radial-gradient(circle at 46% 52%, rgba(245, 185, 113, 0.22) 0%, rgba(245, 185, 113, 0.05) 38%, transparent 66%),
+        repeating-linear-gradient(135deg, rgba(245, 185, 113, 0.035) 0px, rgba(245, 185, 113, 0.035) 1px, transparent 1px, transparent 24px),
+        #0A0F18;
+    }
+
+    /* Vertical Desktop Side Label */
+    .side-vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      letter-spacing: 0.28em;
+    }
+
+    /* Subtle GPU-only Opacity Window Pulse in Finale */
+    @keyframes hearthPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+    .win-pulse { animation: hearthPulse 5.2s ease-in-out infinite; }
+    .win-pulse-delay { animation: hearthPulse 6.6s ease-in-out 1.8s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .win-pulse, .win-pulse-delay { animation: none; opacity: 0.8; }
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-accent { color: var(--accent); }
+    .text-warm { color: var(--warm); }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#7DD3FC] selection:text-[#070B12]">
+  <!-- Ambient 60fps Canvas Embers (z-[45]: above foreground ridge z-40, below hero copy z-50) -->
+  <canvas id="fx-canvas" class="fixed inset-0 z-[45] pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- Fixed Thin Navbar (ONLY element with backdrop-filter: blur(12px)) -->
+  <header class="site-nav flex items-center justify-between px-5 md:px-10">
+    <a href="#hero" class="font-display font-bold text-sm md:text-base tracking-[0.22em] text-[#F4EFE6] whitespace-nowrap">
+      SHIKHAR
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-xs font-medium tracking-[0.16em] uppercase text-[#B5C6D9]">
+      <a href="#sanctuary" class="hover:text-[#7DD3FC] transition-colors">Sanctuary</a>
+      <a href="#chapters" class="hover:text-[#7DD3FC] transition-colors">Chapters</a>
+      <a href="#reserve" class="hover:text-[#7DD3FC] transition-colors">Coordinates</a>
+    </nav>
+    <a href="#reserve" class="mag-btn inline-flex items-center gap-2 px-4 py-2 md:px-6 md:py-2.5 rounded-full bg-[var(--accent)] text-[#070B12] font-semibold text-xs md:text-sm tracking-wide whitespace-nowrap">
+      <span class="mag-label inline-flex items-center gap-2">
+        <span>Reserve</span>
+        <svg class="mag-arrow w-3.5 h-3.5 md:w-4 md:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </span>
+    </a>
+  </header>
+
+  <main>
+    <!-- 1. HERO DEPTH-SANDWICH (Strict Zero-Overlap Flex Skeleton) -->
+    <section id="hero" class="hero-stage">
+      <!-- Layer 1: Midnight Indigo Sky + Stars + Silver-Blue Moon -->
+      <div data-layer="sky" class="hero-abs z-10 pointer-events-none sky-backdrop">
+        <div class="absolute inset-0 starfield"></div>
+        <div class="moon-halo">
+          <div class="moon-disc"></div>
+        </div>
+      </div>
+
+      <!-- Layer 2: Jagged Himalayan Peaks + Cantilevered Timber Pavilion Silhouette -->
+      <svg data-layer="mid" class="hero-abs z-20 pointer-events-none" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="peakFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1A2C47" />
+            <stop offset="100%" stop-color="#0B1322" />
+          </linearGradient>
+          <linearGradient id="peakMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#121F34" />
+            <stop offset="100%" stop-color="#09101C" />
+          </linearGradient>
+          <linearGradient id="snowEdge" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="hearthGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F5B971" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#F5B971" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Distant alpine range -->
+        <path d="M0 640 L120 490 L210 545 L330 390 L440 480 L555 340 L660 440 L785 280 L900 410 L1020 325 L1145 450 L1265 360 L1370 465 L1440 420 L1440 900 L0 900 Z" fill="url(#peakFar)" opacity="0.72" />
+        <!-- Moonlight rim highlights along distant ridges -->
+        <path d="M330 390 L372 424 L344 438 L314 422 Z M555 340 L592 380 L562 396 L538 368 Z M785 280 L832 332 L790 360 L752 330 Z M1020 325 L1068 372 L1028 386 L995 360 Z M1265 360 L1308 402 L1275 415 L1242 392 Z" fill="url(#snowEdge)" />
+
+        <!-- Midground steep massif -->
+        <path d="M0 710 L150 560 L290 615 L455 460 L600 540 L710 495 L860 515 L990 430 L1140 545 L1290 485 L1440 580 L1440 900 L0 900 Z" fill="url(#peakMid)" />
+
+        <!-- Structural rock ledge supporting cantilevered pavilion (centered x=570..890 for mobile + desktop) -->
+        <path d="M470 760 L545 640 L635 585 L790 585 L860 630 L960 760 Z" fill="#0B121F" />
+
+        <!-- Hearth ambient light wash beneath cantilevered deck -->
+        <ellipse cx="715" cy="596" rx="138" ry="44" fill="url(#hearthGlow)" />
+
+        <!-- Cantilevered Timber Pavilion -->
+        <g>
+          <!-- Deep concrete anchor pier -->
+          <polygon points="622,588 730,588 730,665 612,665" fill="#080D17" />
+          <polygon points="658,566 672,566 672,625 658,625" fill="#0A101C" />
+          <!-- Lower projecting terrace deck -->
+          <rect x="572" y="576" width="276" height="8" fill="#0E1726" />
+          <rect x="572" y="576" width="276" height="2" fill="#7DD3FC" fill-opacity="0.26" />
+          <!-- Main cantilevered box volume -->
+          <rect x="598" y="516" width="228" height="60" fill="#0A121E" />
+          <!-- Pitched alpine timber roofline -->
+          <polygon points="558,518 858,494 862,506 562,526" fill="#0E1624" />
+          <line x1="558" y1="518" x2="858" y2="494" stroke="#7DD3FC" stroke-opacity="0.34" stroke-width="1.5" />
+          <!-- Warm amber hearth-lit glazing panes -->
+          <rect x="614" y="530" width="44" height="36" fill="#F5B971" fill-opacity="0.72" />
+          <rect x="666" y="530" width="52" height="36" fill="#F5B971" fill-opacity="0.88" />
+          <rect x="726" y="530" width="48" height="36" fill="#F5B971" fill-opacity="0.62" />
+          <rect x="782" y="532" width="28" height="34" fill="#E39D4F" fill-opacity="0.48" />
+          <!-- Timber mullions -->
+          <rect x="635" y="530" width="2" height="36" fill="#0A121E" />
+          <rect x="691" y="530" width="2" height="36" fill="#0A121E" />
+          <rect x="749" y="530" width="2" height="36" fill="#0A121E" />
+          <!-- Slender flue chimney -->
+          <rect x="762" y="466" width="9" height="42" fill="#0B1320" />
+          <!-- Upper cantilevered stargazing deck edge -->
+          <rect x="546" y="544" width="54" height="5" fill="#101B2C" />
+          <rect x="546" y="544" width="54" height="1.5" fill="#7DD3FC" fill-opacity="0.35" />
+          <!-- Strut braces -->
+          <line x1="600" y1="549" x2="624" y2="576" stroke="#1E2D45" stroke-width="2.5" />
+          <line x1="786" y1="584" x2="730" y2="626" stroke="#1E2D45" stroke-width="3" />
+          <line x1="820" y1="584" x2="730" y2="652" stroke="#19263B" stroke-width="2" />
+          <!-- Subtle warm railing glow -->
+          <rect x="572" y="566" width="26" height="1.5" fill="#F5B971" fill-opacity="0.45" />
+        </g>
+
+        <!-- Atmospheric mountain mist base -->
+        <rect x="0" y="715" width="1440" height="185" fill="url(#peakMid)" opacity="0.55" />
+      </svg>
+
+      <!-- Hero Copy (Row 1 — strictly separated from wordmark row) -->
+      <div class="hero-copy">
+        <p class="inline-flex items-center gap-2.5 text-[11px] md:text-xs font-semibold uppercase tracking-[0.22em] text-accent mb-4">
+          <span class="w-6 h-px bg-[var(--accent)]"></span>
+          31.9579° N · 77.5619° E · Zanskar Ridge
+        </p>
+        <h1 class="text-[clamp(2rem,3.6vw,3.3rem)] leading-[1.06] tracking-[-0.02em] text-[#F4F8FC]">
+          <span class="font-display font-bold block">Silence carved</span>
+          <span class="font-serif-it font-normal text-[1.16em] text-warm block">at 12,000 feet.</span>
+        </h1>
+        <p class="mt-4 text-sm md:text-base leading-relaxed text-[#A7BACF] max-w-[440px]">
+          Eight cantilevered timber suites suspended above the snowline. Geothermal cedar waters, raw Himalayan stone, and zero signal beyond the ridge.
+        </p>
+        <div class="mt-7">
+          <a href="#reserve" class="mag-btn inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-[var(--accent)] text-[#070B12] font-semibold text-sm tracking-wide whitespace-nowrap">
+            <span class="mag-label inline-flex items-center gap-2.5">
+              <span>Request private dates</span>
+              <svg class="mag-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Wordmark Stage (Row 2 — plunges behind fg ridge on scroll) -->
+      <div class="wordmark-stage">
+        <div id="brand-wordmark" class="brand-wordmark" data-layer="wordmark">SHIKHAR</div>
+      </div>
+
+      <!-- Layer 4: Solid Foreground Alpine Ridge (filled with var(--bg) to bottom edge) -->
+      <svg data-layer="fg" class="hero-fg" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 132 L115 96 L245 148 L390 108 L535 162 L690 118 L840 156 L1010 92 L1185 142 L1325 104 L1440 138 L1440 240 L0 240 Z" fill="var(--bg)" />
+        <path d="M0 132 L115 96 L245 148 L390 108 L535 162 L690 118 L840 156 L1010 92 L1185 142 L1325 104 L1440 138" fill="none" stroke="#7DD3FC" stroke-opacity="0.18" stroke-width="1.5" />
+      </svg>
+    </section>
+
+    <!-- 2. THRESHOLD SPLIT + METRICS BAR -->
+    <section id="sanctuary" class="relative z-10 px-5 md:px-10 pt-24 pb-20 md:pt-32 md:pb-28 bg-[var(--bg)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-end">
+          <div class="md:col-span-7" data-reveal>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-accent mb-5">01 · The Threshold</p>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl leading-[1.06] tracking-[-0.025em] text-[#F4F8FC]">
+              Built where the helicopter turns back and
+              <span class="font-serif-it font-normal text-warm text-[1.15em]">the quiet begins.</span>
+            </h2>
+          </div>
+          <div class="md:col-span-5" data-reveal>
+            <p class="text-sm md:text-base leading-relaxed text-[#9DB1C6]">
+              Accessible by mountain ascent from Manali or private ridge drop, SHIKHAR is engineered from charred deodar timber, triple-glazed thermal glass, and local slate quarried forty meters below the foundation line.
+            </p>
+            <div class="mt-7">
+              <a href="#chapters" class="mag-btn inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-[var(--accent)] text-[#070B12] font-semibold text-sm tracking-wide whitespace-nowrap">
+                <span class="mag-label inline-flex items-center gap-2.5">
+                  <span>Explore the four chapters</span>
+                  <svg class="mag-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Tabular Metrics Strip -->
+        <div class="mt-16 md:mt-24 grid grid-cols-1 sm:grid-cols-3 border-y border-white/10 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+          <div class="py-8 sm:pr-8" data-reveal>
+            <div class="font-display font-bold text-4xl md:text-5xl tabular-nums text-[#F4F8FC]">
+              12,400<span class="text-accent text-xl md:text-2xl ml-1.5 font-semibold">FT</span>
+            </div>
+            <p class="mt-2 text-xs uppercase tracking-[0.2em] text-[#8FA3BA]">Altitude</p>
+          </div>
+          <div class="py-8 sm:px-8" data-reveal>
+            <div class="font-display font-bold text-4xl md:text-5xl tabular-nums text-[#F4F8FC]">
+              08<span class="text-warm text-xl md:text-2xl ml-1.5 font-semibold">SUITES</span>
+            </div>
+            <p class="mt-2 text-xs uppercase tracking-[0.2em] text-[#8FA3BA]">Private Suites</p>
+          </div>
+          <div class="py-8 sm:pl-8" data-reveal>
+            <div class="font-display font-bold text-4xl md:text-5xl tabular-nums text-[#F4F8FC]">
+              360°<span class="text-accent text-xl md:text-2xl ml-1.5 font-semibold">ARC</span>
+            </div>
+            <p class="mt-2 text-xs uppercase tracking-[0.2em] text-[#8FA3BA]">Ridge View</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OPAQUE STICKY CARD DECK (4 Chapters — Zero SVG Cartoons inside Cards) -->
+    <section id="chapters" class="relative z-10 px-5 md:px-10 py-10 md:py-16 bg-[var(--bg)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-end justify-between gap-6 mb-10 md:mb-14" data-reveal>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-accent mb-3">02 · Sanctuary Architecture</p>
+            <h2 class="font-display font-bold text-3xl md:text-4xl tracking-[-0.02em] text-[#F4F8FC]">
+              Four elevations of <span class="font-serif-it font-normal text-warm text-[1.15em]">stillness.</span>
+            </h2>
+          </div>
+          <p class="hidden md:block text-xs uppercase tracking-[0.2em] text-[#8FA3BA] tabular-nums">01 — 04</p>
+        </div>
+
+        <div class="stack-wrap">
+          <!-- Chapter 01 -->
+          <article class="stack-card grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 p-6 md:p-12 items-stretch">
+            <div class="md:col-span-6 flex flex-col justify-between gap-8 relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-[#8FA3BA] mb-8">
+                  <span class="text-accent tabular-nums">Chapter 01 / 04</span>
+                  <span class="tabular-nums">Elev. +3,780M</span>
+                </div>
+                <h3 class="font-display font-bold text-3xl md:text-5xl leading-[1.06] tracking-[-0.02em] text-[#F4F8FC]">
+                  The Timber <span class="font-serif-it font-normal text-warm block">Ascent</span>
+                </h3>
+                <p class="mt-6 text-sm md:text-base leading-relaxed text-[#A3B6CA] max-w-md">
+                  Arrival begins along a heated slate footbridge framed by yak-wool windbreaks and hand-charred Himalayan deodar. Every joint is dry-pinned to flex silently under winter ridge gales.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10 text-xs">
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#7D93AC] mb-1">Material</span>
+                  <span class="font-semibold text-[#EEF4FA]">Shou-sugi-ban Deodar</span>
+                </div>
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#7D93AC] mb-1">Cantilever Span</span>
+                  <span class="font-semibold text-[#EEF4FA] tabular-nums">14.2 Meters</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 art-frame art-timber p-6 md:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#9EB4CC] tabular-nums">
+                <span>Section A — North Span</span>
+                <span class="text-warm">24°C Hearth</span>
+              </div>
+              <!-- Pure CSS architectural cantilever composition -->
+              <div class="relative my-8 h-40 md:h-52 flex flex-col justify-center">
+                <div class="w-4/5 h-px bg-[#7DD3FC]/40"></div>
+                <div class="mt-3 w-11/12 h-8 border border-[#F5B971]/45 bg-[#F5B971]/10 flex items-center justify-around px-3">
+                  <span class="w-6 h-5 bg-[#F5B971]/55"></span>
+                  <span class="w-10 h-5 bg-[#F5B971]/70"></span>
+                  <span class="w-8 h-5 bg-[#F5B971]/45"></span>
+                </div>
+                <div class="w-3/5 h-2 bg-[#7DD3FC]/25 mt-2"></div>
+                <div class="w-2/5 h-16 border-r border-b border-white/15 ml-10"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#7D93AC]">
+                <span>Wind Load Rated</span>
+                <span class="tabular-nums text-[#D8E7F5]">185 KM/H</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 02 -->
+          <article class="stack-card stack-card-alt grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 p-6 md:p-12 items-stretch">
+            <div class="md:col-span-6 flex flex-col justify-between gap-8 relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-[#8FA3BA] mb-8">
+                  <span class="text-accent tabular-nums">Chapter 02 / 04</span>
+                  <span class="tabular-nums">40.5°C Spring</span>
+                </div>
+                <h3 class="font-display font-bold text-3xl md:text-5xl leading-[1.06] tracking-[-0.02em] text-[#F4F8FC]">
+                  Cedar Thermal <span class="font-serif-it font-normal text-accent block">Pools</span>
+                </h3>
+                <p class="mt-6 text-sm md:text-base leading-relaxed text-[#A3B6CA] max-w-md">
+                  Mineral-rich glacial melt drawn from deep basalt strata, warmed passively over river stone and poured continuously into recessed hinoki-and-cedar basins facing the eastern wall.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10 text-xs">
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#7D93AC] mb-1">Water Temp</span>
+                  <span class="font-semibold text-[#EEF4FA] tabular-nums">40.5°C / 105°F</span>
+                </div>
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#7D93AC] mb-1">Air Contrast</span>
+                  <span class="font-semibold text-[#EEF4FA] tabular-nums">-9°C Winter Night</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 art-frame art-thermal p-6 md:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#9EB4CC] tabular-nums">
+                <span>Basin 01 — Infinity Rim</span>
+                <span class="text-accent">Active Flow</span>
+              </div>
+              <div class="relative my-8 h-40 md:h-52 flex flex-col justify-end gap-2.5">
+                <div class="h-px w-full bg-gradient-to-r from-transparent via-[#7DD3FC]/55 to-transparent"></div>
+                <div class="h-px w-10/12 mx-auto bg-gradient-to-r from-transparent via-[#7DD3FC]/40 to-transparent"></div>
+                <div class="h-14 rounded-xl border border-[#7DD3FC]/30 bg-[#7DD3FC]/10 flex items-center justify-between px-5">
+                  <span class="text-[11px] uppercase tracking-[0.2em] text-[#BFE9FE]">Submerged Cedar</span>
+                  <span class="text-sm font-display font-bold tabular-nums text-[#EEF4FA]">40.5°</span>
+                </div>
+                <div class="h-6 rounded-lg border border-white/10 bg-[#0A1320]"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#7D93AC]">
+                <span>Mineral Filtration</span>
+                <span class="text-[#D8E7F5]">Natural Basalt</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 03 -->
+          <article class="stack-card grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 p-6 md:p-12 items-stretch">
+            <div class="md:col-span-6 flex flex-col justify-between gap-8 relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-[#8FA3BA] mb-8">
+                  <span class="text-accent tabular-nums">Chapter 03 / 04</span>
+                  <span class="tabular-nums">Bortle Class 1</span>
+                </div>
+                <h3 class="font-display font-bold text-3xl md:text-5xl leading-[1.06] tracking-[-0.02em] text-[#F4F8FC]">
+                  The Stargazing <span class="font-serif-it font-normal text-warm block">Deck</span>
+                </h3>
+                <p class="mt-6 text-sm md:text-base leading-relaxed text-[#A3B6CA] max-w-md">
+                  An open-sky basalt plinth cantilevered cleanly beyond exterior roof light. Every luminaire shuts off at 21:00 so the Milky Way corridor reflects directly across black slate.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10 text-xs">
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#7D93AC] mb-1">Sky Clarity</span>
+                  <span class="font-semibold text-[#EEF4FA] tabular-nums">300+ Clear Nights</span>
+                </div>
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#7D93AC] mb-1">Optics</span>
+                  <span class="font-semibold text-[#EEF4FA]">14-Inch Dobsonian</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 art-frame art-stars p-6 md:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#9EB4CC] tabular-nums">
+                <span>Azimuth 142° SE</span>
+                <span class="text-accent">Zero Glow</span>
+              </div>
+              <div class="relative my-6 h-44 md:h-56 flex items-center justify-center">
+                <div class="w-40 h-40 md:w-48 md:h-48 rounded-full border border-[#7DD3FC]/25 flex items-center justify-center">
+                  <div class="w-24 h-24 md:w-28 md:h-28 rounded-full border border-dashed border-white/25 flex items-center justify-center">
+                    <div class="w-3 h-3 rounded-full bg-[#F5B971]"></div>
+                  </div>
+                </div>
+                <div class="absolute inset-x-8 top-1/2 h-px bg-white/10"></div>
+                <div class="absolute inset-y-4 left-1/2 w-px bg-white/10"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#7D93AC]">
+                <span>Dark-Sky Radius</span>
+                <span class="tabular-nums text-[#D8E7F5]">62 KM Buffer</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 04 -->
+          <article class="stack-card stack-card-alt grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 p-6 md:p-12 items-stretch">
+            <div class="md:col-span-6 flex flex-col justify-between gap-8 relative z-10">
+              <div>
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-[#8FA3BA] mb-8">
+                  <span class="text-accent tabular-nums">Chapter 04 / 04</span>
+                  <span class="tabular-nums">Cellar · -2.4M</span>
+                </div>
+                <h3 class="font-display font-bold text-3xl md:text-5xl leading-[1.06] tracking-[-0.02em] text-[#F4F8FC]">
+                  Alpine Tea <span class="font-serif-it font-normal text-warm block">Vault</span>
+                </h3>
+                <p class="mt-6 text-sm md:text-base leading-relaxed text-[#A3B6CA] max-w-md">
+                  Carved directly inside the ridge anchor, our dry-stone vault archives single-estate Kangra first flushes, roasted wild buckwheat, and high-altitude herbal infusions steeped over glacier water.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10 text-xs">
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#7D93AC] mb-1">Archive</span>
+                  <span class="font-semibold text-[#EEF4FA] tabular-nums">44 Micro-Lots</span>
+                </div>
+                <div>
+                  <span class="block uppercase tracking-[0.18em] text-[#7D93AC] mb-1">Cellar Climate</span>
+                  <span class="font-semibold text-[#EEF4FA] tabular-nums">12°C · 48% RH</span>
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-6 art-frame art-tea p-6 md:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#9EB4CC] tabular-nums">
+                <span>Vault Level B1</span>
+                <span class="text-warm">Aged Harvest</span>
+              </div>
+              <div class="my-8 grid grid-cols-4 gap-3 items-end h-40 md:h-48">
+                <div class="border border-[#F5B971]/30 bg-[#F5B971]/10 rounded-lg h-24 p-2.5 flex flex-col justify-between">
+                  <span class="text-[10px] text-warm tabular-nums">01</span>
+                  <span class="text-[10px] uppercase tracking-wider text-[#D8E7F5]">Kangra</span>
+                </div>
+                <div class="border border-white/15 bg-white/[0.03] rounded-lg h-36 p-2.5 flex flex-col justify-between">
+                  <span class="text-[10px] text-accent tabular-nums">02</span>
+                  <span class="text-[10px] uppercase tracking-wider text-[#D8E7F5]">Oolong</span>
+                </div>
+                <div class="border border-[#F5B971]/40 bg-[#F5B971]/15 rounded-lg h-44 p-2.5 flex flex-col justify-between">
+                  <span class="text-[10px] text-warm tabular-nums">03</span>
+                  <span class="text-[10px] uppercase tracking-wider text-[#D8E7F5]">Buckwheat</span>
+                </div>
+                <div class="border border-white/15 bg-white/[0.03] rounded-lg h-28 p-2.5 flex flex-col justify-between">
+                  <span class="text-[10px] text-accent tabular-nums">04</span>
+                  <span class="text-[10px] uppercase tracking-wider text-[#D8E7F5]">Juniper</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-[#7D93AC]">
+                <span>Tasting Ritual</span>
+                <span class="tabular-nums text-[#D8E7F5]">Dusk · 17:30</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AFTERLIGHT FINALE -->
+    <section id="reserve" class="relative z-10 overflow-hidden bg-[var(--bg-deep)] border-t border-white/10 pt-24 md:pt-32">
+      <!-- Desktop-Only Vertical Side Label -->
+      <span class="hidden md:block side-vertical absolute right-8 top-24 text-[11px] uppercase text-[#6D829B] pointer-events-none">
+        SHIKHAR · 12,400 FT
+      </span>
+
+      <div class="max-w-5xl mx-auto px-5 md:px-10 text-center relative z-10" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-accent mb-5">03 · Seasonal Allocation</p>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.025em] text-[#F4F8FC]">
+          Leave the valley floor <span class="font-serif-it font-normal text-warm text-[1.12em]">behind.</span>
+        </h2>
+        <p class="mt-5 text-sm md:text-base text-[#9DB1C6] max-w-lg mx-auto leading-relaxed">
+          We release eight suites per season across Autumn Clear-Sky and Winter Snow windows. Leave your address for private coordinates and transfer windows.
+        </p>
+
+        <form id="inquiry-form" class="mt-10 max-w-xl mx-auto flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-center">
+          <label for="guest-email" class="sr-only">Email address</label>
+          <input
+            id="guest-email"
+            type="email"
+            required
+            placeholder="you@domain.com"
+            class="flex-1 px-5 py-3.5 rounded-full bg-[#0C1320] border border-white/15 text-sm text-[#EEF4FA] placeholder-[#6B819A] focus:outline-none focus:border-[#7DD3FC]"
+          />
+          <button type="submit" class="mag-btn inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full bg-[var(--accent)] text-[#070B12] font-semibold text-sm tracking-wide whitespace-nowrap">
+            <span class="mag-label inline-flex items-center gap-2.5">
+              <span>Request dossier</span>
+              <svg class="mag-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </button>
+        </form>
+        <p id="inquiry-status" class="mt-4 text-xs tracking-wide text-warm min-h-[1.25rem]" aria-live="polite"></p>
+      </div>
+
+      <!-- Full-Bleed Night Facade Silhouette with Softly Pulsing Warm Windows -->
+      <div class="relative mt-10 md:mt-16 w-full">
+        <svg class="block w-full h-[210px] sm:h-[260px] md:h-[310px]" viewBox="0 0 1440 310" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="finaleGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F5B971" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#F5B971" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Background ridge -->
+          <path d="M0 240 L180 155 L340 205 L500 135 L680 175 L880 118 L1090 178 L1270 138 L1440 198 L1440 310 L0 310 Z" fill="#0B1322" />
+          <!-- Ground ambient glow under lodge facade -->
+          <ellipse cx="720" cy="240" rx="220" ry="52" fill="url(#finaleGlow)" />
+          <!-- Long alpine lodge night facade (centered x=510..930 for mobile framing) -->
+          <polygon points="495,180 945,168 955,180 485,190" fill="#0E1728" />
+          <line x1="495" y1="180" x2="945" y2="168" stroke="#7DD3FC" stroke-opacity="0.28" stroke-width="1.2" />
+          <rect x="515" y="182" width="410" height="72" fill="#080F1B" />
+          <!-- Glowing warm suite windows -->
+          <rect class="win-pulse" x="542" y="198" width="42" height="36" fill="#F5B971" />
+          <rect class="win-pulse-delay" x="606" y="198" width="48" height="36" fill="#F5B971" />
+          <rect class="win-pulse" x="676" y="196" width="66" height="40" fill="#F5B971" />
+          <rect class="win-pulse-delay" x="764" y="198" width="54" height="36" fill="#F5B971" />
+          <rect class="win-pulse" x="840" y="200" width="46" height="34" fill="#E39D4F" />
+          <!-- Mullions -->
+          <rect x="562" y="198" width="2" height="36" fill="#080F1B" />
+          <rect x="629" y="198" width="2" height="36" fill="#080F1B" />
+          <rect x="708" y="196" width="2" height="40" fill="#080F1B" />
+          <rect x="790" y="198" width="2" height="36" fill="#080F1B" />
+          <!-- Solid foreground ground edge -->
+          <path d="M0 264 L220 242 L480 256 L730 246 L980 258 L1240 244 L1440 262 L1440 310 L0 310 Z" fill="#04070C" />
+        </svg>
+      </div>
+
+      <footer class="border-t border-white/10 bg-[#04070C] px-5 md:px-10 py-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-[#7D93AC]">
+          <span class="font-display font-bold text-[#EEF4FA] tracking-[0.22em]">SHIKHAR</span>
+          <span class="tabular-nums">31.9579° N · 77.5619° E · Built with Strata.md</span>
+          <a href="../" class="hover:text-[#7DD3FC] transition-colors">All Demos</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.registerPlugin(ScrollTrigger);
+      const prefersReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobile = innerWidth < 768;
+
+      // 1. Lightweight 60fps Canvas Embers (NO shadowBlur — zero mobile lag)
+      const cv = document.getElementById('fx-canvas');
+      let scrollBoost = 0;
+      if (cv && !prefersReduce) {
+        const ctx = cv.getContext('2d'); let w, h;
+        const resize = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; };
+        resize(); addEventListener('resize', resize, { passive: true });
+        const pts = Array.from({ length: isMobile ? 22 : 46 }, () => ({
+          x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.9 + 0.7,
+          vx: (Math.random() - 0.35) * 0.35, vy: -(Math.random() * 0.5 + 0.18),
+          a: Math.random() * 0.6 + 0.2, c: Math.random() > 0.4 ? '125,211,252' : '245,185,113'
+        }));
+        (function draw() {
+          ctx.clearRect(0, 0, w, h); scrollBoost *= 0.9;
+          for (const p of pts) {
+            p.x += p.vx; p.y += p.vy - scrollBoost * 0.08;
+            if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+            if (p.x > w + 8) p.x = -8; if (p.x < -8) p.x = w + 8;
+            ctx.fillStyle = `rgba(${p.c},${p.a})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        })();
+      }
+
+      // Inquiry form interactive feedback (demo mock)
+      const form = document.getElementById('inquiry-form');
+      const status = document.getElementById('inquiry-status');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('guest-email');
+        if (input && input.value.trim()) {
+          status.textContent = `Dossier queued for ${input.value.trim()} — coordinates follow within 24 hours.`;
+          input.value = '';
+        }
+      });
+
+      if (prefersReduce) return;
+
+      // 2. Smooth Lenis (desktop) + Native Touch Scroll (mobile for zero input lag)
+      let lenis = null;
+      if (!isMobile) {
+        lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
+        lenis.on('scroll', (e) => { ScrollTrigger.update(); scrollBoost = gsap.utils.clamp(-14, 14, e.velocity); });
+        gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+      }
+
+      // Smooth in-page anchors
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const id = link.getAttribute('href');
+          if (!id || id === '#') return;
+          const target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          if (lenis) lenis.scrollTo(target, { offset: 0 });
+          else target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // 3. Auto-Fit Wordmark Rise (Load on .brand-char) + Deep Plunge (Scroll on parent)
+      const wm = document.querySelector('#brand-wordmark, [data-layer="wordmark"]');
+      const fitWordmark = () => {
+        if (!wm) return;
+        wm.style.fontSize = '';
+        const maxW = innerWidth * 0.9;
+        if (wm.scrollWidth > maxW) {
+          const cur = parseFloat(getComputedStyle(wm).fontSize);
+          wm.style.fontSize = `${cur * (maxW / wm.scrollWidth)}px`;
+        }
+      };
+      if (wm) {
+        const text = wm.textContent.trim(); wm.textContent = '';
+        [...text].forEach((ch) => {
+          const s = document.createElement('span');
+          s.className = 'brand-char'; s.textContent = ch === ' ' ? '\u00A0' : ch; wm.appendChild(s);
+        });
+        fitWordmark();
+        addEventListener('resize', fitWordmark, { passive: true });
+        document.fonts?.ready.then(() => { fitWordmark(); ScrollTrigger.refresh(); });
+        gsap.fromTo(wm.querySelectorAll('.brand-char'),
+          { yPercent: 65, opacity: 0 },
+          { yPercent: 0, opacity: 0.96, duration: 1.05, stagger: 0.055, ease: 'expo.out', delay: 0.12 }
+        );
+      }
+      const hero = document.querySelector('#hero');
+      if (hero) {
+        const mm = gsap.matchMedia();
+        mm.add({ isDesktop: '(min-width: 768px)', isMob: '(max-width: 767px)' }, (ctx) => {
+          const { isDesktop } = ctx.conditions;
+          gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true } })
+            .to('[data-layer="sky"]', { yPercent: -8, ease: 'none' }, 0)
+            .to('[data-layer="mid"]', { yPercent: isDesktop ? -16 : -10, ease: 'none' }, 0)
+            .to('[data-layer="wordmark"]', { yPercent: isDesktop ? 125 : 95, scale: 1.06, opacity: 0.12, ease: 'none' }, 0)
+            .to('[data-layer="fg"]', { yPercent: isDesktop ? -22 : -18, ease: 'none' }, 0);
+        });
+      }
+
+      // 4. Bulletproof Opaque Sticky Deck (zero bleed-through, smooth late dim)
+      const cards = gsap.utils.toArray('.stack-card');
+      cards.forEach((card, i) => {
+        card.style.zIndex = i + 1;
+        card.style.setProperty('--stack-top', `${80 + i * 14}px`);
+        const next = cards[i + 1]; if (!next) return;
+        gsap.to(card, {
+          scale: 0.94, '--dim': 0.55, ease: 'none',
+          scrollTrigger: { trigger: next, start: 'top 72%', end: 'top 90px', scrub: true, invalidateOnRefresh: true }
+        });
+      });
+
+      // 5. Magnetic Sticky Arrow Buttons (gsap.quickTo + counter-moving label)
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.mag-btn').forEach((btn) => {
+          const lbl = btn.querySelector('.mag-label');
+          const bx = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' }), by = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+          const lx = lbl && gsap.quickTo(lbl, 'x', { duration: 0.35, ease: 'power3.out' }), ly = lbl && gsap.quickTo(lbl, 'y', { duration: 0.35, ease: 'power3.out' });
+          btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+            if (Math.hypot(dx, dy) < Math.max(r.width, r.height) * 0.8) { bx(dx * 0.32); by(dy * 0.32); lx?.(dx * -0.16); ly?.(dy * -0.16); }
+          });
+          btn.addEventListener('pointerleave', () => { bx(0); by(0); lx?.(0); ly?.(0); });
+        });
+      }
+
+      // 6. Crisp Scroll Reveals
+      gsap.utils.toArray('[data-reveal]').forEach((el) => {
+        gsap.fromTo(el, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      });
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    });
+  </script>
+</body>
+</html>
