@@ -28,7 +28,7 @@ Browse all three from the [Demo Showcase Hub](https://vardanvirha.github.io/stra
 
 > Generated in a single shot on free DeepSeek right after pasting `Strata.md` — zero manual CSS or JS fixes.
 
-<img width="1920" height="1080" alt="Screenshot (41)" src="https://github.com/user-attachments/assets/be0d09ae-cfc1-43af-9f5f-dadeffd63534" />
+
 <img width="1920" height="1080" alt="Screenshot (40)" src="https://github.com/user-attachments/assets/9537caf7-b971-463d-aada-d335cc90e924" />
 <img width="1920" height="1080" alt="Screenshot (39)" src="https://github.com/user-attachments/assets/b863f869-9f42-40fa-8711-fb6ee139838d" />
 
